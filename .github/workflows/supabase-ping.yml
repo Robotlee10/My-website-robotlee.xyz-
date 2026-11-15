@@ -12,21 +12,48 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4.2.2
 
-      - name: Auto-Detect and Ping Supabase
+      - name: Auto-Detect and Query Supabase
         run: |
           # 1. Search all .html files for unique Supabase URLs
           URLS=$(grep -oE 'https://[a-zA-Z0-9.-]+\.supabase\.co' *.html 2>/dev/null | cut -d: -f2- | sort -u)
 
-          # 2. Loop through each URL found and ping it
-          if [ -n "$URLS" ]; then
-            echo "Found the following Supabase URLs:"
-            echo "$URLS"
-            
-            for URL in $URLS; do
-              echo "Pinging: $URL"
-              curl -s -I "$URL/rest/v1/" > /dev/null
-            done
-            echo "Successfully pinged all Supabase instances!"
-          else
+          if [ -z "$URLS" ]; then
             echo "No Supabase URLs found across HTML files."
+            exit 0
           fi
+          echo "Found the following Supabase URLs:"
+          echo "$URLS"
+
+          # 2. Find the anon key the pages themselves use (a public key that
+          #    ships in the site's HTML; row-level security still applies) and
+          #    a real table name from the pages' own queries.
+          KEY=$(grep -ohE 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' *.html 2>/dev/null | sort -u | head -n 1)
+          TABLE=$(grep -ohE "from\('[a-z_]+'\)" *.html 2>/dev/null | sed "s/from('//; s/')//" | sort -u | head -n 1)
+
+          if [ -z "$KEY" ] || [ -z "$TABLE" ]; then
+            echo "Could not find an anon key or a table name in the HTML files."
+            exit 1
+          fi
+
+          # 3. Run a real (tiny) query against each project. The old version
+          #    sent a bare HEAD request to /rest/v1/, which never touches the
+          #    database, so Supabase did not count it as activity and paused
+          #    the project anyway (2026-11-14). An actual table read counts.
+          FAILED=0
+          for URL in $URLS; do
+            echo "Querying: $URL/rest/v1/$TABLE (limit 1)"
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' \
+              "$URL/rest/v1/$TABLE?select=*&limit=1" \
+              -H "apikey: $KEY" \
+              -H "Authorization: Bearer $KEY")
+            echo "HTTP $CODE"
+            if [ "$CODE" != "200" ]; then
+              FAILED=1
+            fi
+          done
+
+          if [ "$FAILED" != "0" ]; then
+            echo "At least one Supabase query failed."
+            exit 1
+          fi
+          echo "Supabase project(s) exercised with a real query."
