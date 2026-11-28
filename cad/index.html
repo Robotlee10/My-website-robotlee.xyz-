@@ -3,20 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAD Showcase | robotlee.xyz</title>
+    <title>CAD Showcase | cad.robotlee.xyz</title>
+    <meta name="description" content="CAD designs, 3D models and engineering drawings by Ahmad Olaitan Adam.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://cad.robotlee.xyz/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="robotlee.xyz">
+    <meta property="og:title" content="CAD Showcase | cad.robotlee.xyz">
+    <meta property="og:description" content="CAD designs, 3D models and engineering drawings by Ahmad Olaitan Adam.">
+    <meta property="og:url" content="https://cad.robotlee.xyz/">
+    <meta property="og:image" content="https://robotlee.xyz/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@robotlee_10">
+    <meta name="twitter:title" content="CAD Showcase | cad.robotlee.xyz">
+    <meta name="twitter:description" content="CAD designs, 3D models and engineering drawings by Ahmad Olaitan Adam.">
         <!-- 🟢 THIS LINK ADDS THE TAB ICON -->
     <link class="js-meta-favicon" rel="icon" type="image/png" href="/favicon.png">
     
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="273455" async data-cfasync="false"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="stylesheet" href="/assets/site.css">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      // Escape untrusted (database / user) text before it reaches innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+    </script>
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
 
@@ -25,7 +44,7 @@
     <nav class="border-b border-slate-800 p-4 sticky top-0 bg-slate-900/90 backdrop-blur z-50">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
     <!-- PLACE THE NAVBAR LOGO WITH THIS ON THE CAD HUB PAGE -->
-<a href="/" class="flex items-center">
+<a href="/" aria-label="robotlee.xyz — home" class="flex items-center">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" class="h-12 w-auto">
       <!-- BRAND MARK (Inspired by 311852.png) -->
       <g transform="translate(10, 0)">
@@ -142,11 +161,11 @@
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block font-mono text-xs text-slate-400 mb-1.5 uppercase tracking-wide">Your Name</label>
-                            <input type="text" id="req-name" required class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg p-3 focus:outline-none focus:border-blue-500 text-slate-100 placeholder:text-slate-600 transition" placeholder="John Doe">
+                            <input type="text" id="req-name" required class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg p-3 focus:outline-none focus:border-blue-500 text-slate-100 placeholder:text-slate-400 transition" placeholder="John Doe">
                         </div>
                         <div>
                             <label class="block font-mono text-xs text-slate-400 mb-1.5 uppercase tracking-wide">Email Address</label>
-                            <input type="email" id="req-email" required class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg p-3 focus:outline-none focus:border-blue-500 text-slate-100 placeholder:text-slate-600 transition" placeholder="john@example.com">
+                            <input type="email" id="req-email" required class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg p-3 focus:outline-none focus:border-blue-500 text-slate-100 placeholder:text-slate-400 transition" placeholder="john@example.com">
                         </div>
                     </div>
                     <div>
@@ -159,7 +178,7 @@
                     </div>
                     <div>
                         <label class="block font-mono text-xs text-slate-400 mb-1.5 uppercase tracking-wide">Project Scope &amp; Tolerances</label>
-                        <textarea id="req-scope" rows="4" required class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg p-3 focus:outline-none focus:border-blue-500 text-slate-100 placeholder:text-slate-600 transition" placeholder="Detail component dimensions, structural fits, mechanical actions..."></textarea>
+                        <textarea id="req-scope" rows="4" required class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg p-3 focus:outline-none focus:border-blue-500 text-slate-100 placeholder:text-slate-400 transition" placeholder="Detail component dimensions, structural fits, mechanical actions..."></textarea>
                     </div>
                     <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-lg transition duration-200 shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30 flex justify-center items-center gap-2">
                         <span>Submit Project Brief</span>
@@ -265,7 +284,7 @@
                 type === 'error' ? 'bg-red-500/90 text-white border border-red-400' : 'bg-slate-950/90 border border-slate-800 text-blue-400'
             }`;
             toast.innerHTML = `
-                <span>${message}</span>
+                <span>${escapeHtml(message)}</span>
                 <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white ml-2">&times;</button>
             `;
             toastContainer.appendChild(toast);
@@ -371,10 +390,10 @@
                     }
 
                     galleryHtml += `
-                        <div data-model-url="${item.glb_url || ''}" class="bg-slate-850/50 border border-slate-800 hover:border-slate-700 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative group">
+                        <div data-model-url="${escapeHtml(item.glb_url || '')}" class="bg-slate-850/50 border border-slate-800 hover:border-slate-700 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 relative group">
                             <div>
-                                <h3 class="text-lg font-bold mb-2 tracking-tight">${item.title}</h3>
-                                <p class="text-sm text-slate-400 mb-6 leading-relaxed">${item.description}</p>
+                                <h3 class="text-lg font-bold mb-2 tracking-tight">${escapeHtml(item.title)}</h3>
+                                <p class="text-sm text-slate-400 mb-6 leading-relaxed">${escapeHtml(item.description)}</p>
                             </div>
                             <div class="space-y-2.5">
                                 ${item.glb_url ? `
@@ -396,11 +415,11 @@
                     drawingsHtml += `
                         <div class="group relative bg-slate-850 rounded-xl border border-slate-800 overflow-hidden shadow-lg transition hover:border-slate-700">
                             <div class="h-64 bg-slate-900 relative overflow-hidden">
-                                <img src="${item.media_url || 'images/blueprint-preview.png'}" alt="${item.title}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.03] transition duration-500">
+                                <img src="${escapeHtml(item.media_url || 'images/blueprint-preview.png')}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.03] transition duration-500">
                             </div>
                             <div class="p-5 bg-slate-850 border-t border-slate-800/80">
-                                <h3 class="font-bold text-lg tracking-tight mb-1 text-slate-200">${item.title}</h3>
-                                <p class="text-xs text-slate-400 leading-relaxed">${item.description}</p>
+                                <h3 class="font-bold text-lg tracking-tight mb-1 text-slate-200">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(item.description)}</p>
                             </div>
                         </div>
                     `;

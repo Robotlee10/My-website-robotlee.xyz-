@@ -135,3 +135,38 @@ No license has been specified for this repository. All rights reserved by the au
 
 
 
+
+---
+
+## 🔧 Hardening & performance pass (branch: `fix/site-hardening`)
+
+- **Removed third-party ad scripts** (`quge5.com` page tag and the `5gvci.com`
+  import inside the service worker). The site now loads no ad-network code.
+- **Real service worker** (`sw.js`): caches the app shell, network-first for
+  pages with an offline fallback, stale-while-revalidate for same-origin
+  assets. No external imports.
+- **Prebuilt Tailwind CSS**: pages now link `/assets/tailwind.css` (built with
+  the Tailwind v4 CLI from the classes actually used, ~66 KB minified) instead
+  of compiling CSS in the visitor's browser. Rebuild after changing classes:
+
+  ```bash
+  npm i -D @tailwindcss/cli   # in a scratch folder
+  # input.css: @import "tailwindcss"; plus one @source line per HTML file
+  tailwindcss -i input.css -o assets/tailwind.css --minify
+  ```
+
+  Shared background/animation styles live in `/assets/site.css`.
+- **SEO/social**: every page has a meta description, canonical URL, Open
+  Graph and Twitter cards; `robots.txt` and `sitemap.xml` added.
+- **Security**: database/user values are escaped (`escapeHtml`) before being
+  inserted with `innerHTML`; `vercel.json` adds `X-Content-Type-Options`,
+  `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy` headers plus
+  long-lived caching for `/assets/`.
+- **Resilience**: the homepage ships static fallback service cards, so it
+  reads correctly even if Supabase is unreachable; the Supabase client is
+  deferred.
+- **Fixes**: homepage hero rewritten in plain language with a contact CTA,
+  manifest icon size corrected (favicon.png is 500×500), `package.json`
+  scripts fixed, Capacitor `webDir` is now `www` — stage the site files into
+  `www/` before `npx cap sync android` (the repo root remains the Vercel web
+  root). `Ex.html` (leftover experiment) removed.

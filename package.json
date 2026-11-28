@@ -1,9 +1,11 @@
 {
-  "name": "Robotlee",
+  "name": "robotlee-xyz",
   "version": "1.0.0",
-  "description": "My HTML site converted to a mobile app",
-  "main": "index.js",
-  "scripts": {},
+  "description": "robotlee.xyz \u2014 personal website of Ahmad Olaitan Adam (static HTML/CSS/JS, Capacitor Android wrapper)",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "sync-android": "npx cap sync android"
+  },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
     "@capacitor/cli": "^6.0.0",
