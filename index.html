@@ -3,18 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | robotlee.xyz</title>
+    <title>Ahmad Olaitan Adam (Robotlee) — Electronics Repair, Mechatronics & Web Tools | robotlee.xyz</title>
+    <meta name="description" content="Ahmad Olaitan Adam is a final-year mechatronics engineer in Nigeria offering electronics and TV repair, engineering and CAD projects, and free web tools.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://robotlee.xyz/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="robotlee.xyz">
+    <meta property="og:title" content="Ahmad Olaitan Adam (Robotlee) — Electronics Repair, Mechatronics & Web Tools | robotlee.xyz">
+    <meta property="og:description" content="Ahmad Olaitan Adam is a final-year mechatronics engineer in Nigeria offering electronics and TV repair, engineering and CAD projects, and free web tools.">
+    <meta property="og:url" content="https://robotlee.xyz/">
+    <meta property="og:image" content="https://robotlee.xyz/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@robotlee_10">
+    <meta name="twitter:title" content="Ahmad Olaitan Adam (Robotlee) — Electronics Repair, Mechatronics & Web Tools | robotlee.xyz">
+    <meta name="twitter:description" content="Ahmad Olaitan Adam is a final-year mechatronics engineer in Nigeria offering electronics and TV repair, engineering and CAD projects, and free web tools.">
     
     <link class="js-meta-favicon" rel="icon" type="image/png" href="/favicon.png">
-    <script src="https://quge5.com/88/tag.min.js" data-zone="273455" async data-cfasync="false"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="manifest" href="/manifest.json">
     <script>
@@ -24,28 +36,22 @@
     </script>
 
     <style>
-        .tech-grid-bg {
-            background-color: #020617;
-            background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-        @keyframes customFadeIn {
-            0% { opacity: 0; transform: translateY(8px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-up {
-            animation: customFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
     </style>
     
+
+    <script>
+      // Escape untrusted (database / user) text before it reaches innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+    </script>
 </head>
 <body class="tech-grid-bg text-slate-100 font-sans antialiased selection:bg-slate-800 selection:text-white min-h-screen flex flex-col justify-between">
 
     <!-- Unified Blurs Header Navigation Component -->
     <header class="border-b border-slate-900 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="/" class="flex items-center transition opacity-95 hover:opacity-100">
+            <a href="/" aria-label="robotlee.xyz — home" class="flex items-center transition opacity-95 hover:opacity-100">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" class="h-12 w-auto">
       <!-- BRAND MARK (Inspired by 311852.png) -->
       <g transform="translate(10, 0)">
@@ -94,17 +100,18 @@
         <section class="py-6 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900/80 border border-slate-800 rounded-full text-[10px] font-mono tracking-wider text-slate-400 mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
-                CORE RUNTIME ENVIROMENT V4.2
+                AHMAD OLAITAN ADAM — MECHATRONICS ENGINEER · NIGERIA
             </div>
             <h1 class="text-2xl sm:text-4xl font-light tracking-tight text-white mb-4 leading-tight font-mono">
-                Engineered Solutions For Complex Systems Architecture
+                Electronics repair, engineering projects &amp; web tools — done properly.
             </h1>
             <p class="text-sm text-slate-400 leading-relaxed max-w-xl">
-                Welcome to the central processing matrix. This interface coordinates advanced product blueprints, custom subdomains, deployment schedules, and cloud pipeline tools.
+                I'm Ahmad (Robotlee), a final-year mechatronics engineer in Nigeria. I repair TVs, circuit boards and electronics, build engineering and CAD projects, and publish free web tools. Tell me what needs fixing — or building.
             </p>
             <div class="flex flex-wrap gap-4 mt-6">
-                <a href="/services.html" class="bg-emerald-400 text-slate-950 font-mono font-bold text-xs tracking-widest uppercase px-5 py-3 rounded-lg shadow-[0_0_15px_rgba(16,185,129,0.15)] hover:bg-emerald-300 transition">LAUNCH OPERATIONS</a>
-                <a href="/about.html" class="bg-slate-950 border border-slate-900 hover:border-slate-800 text-slate-300 hover:text-white font-mono font-bold text-xs tracking-widest uppercase px-5 py-3 rounded-lg transition">READ DOSSIER</a>
+                <a href="/services.html" class="bg-emerald-400 text-slate-950 font-mono font-bold text-xs tracking-widest uppercase px-5 py-3 rounded-lg shadow-[0_0_15px_rgba(16,185,129,0.15)] hover:bg-emerald-300 transition">SEE SERVICES</a>
+                <a href="https://contact.robotlee.xyz" class="bg-slate-950 border border-emerald-900 hover:border-emerald-700 text-emerald-300 hover:text-emerald-200 font-mono font-bold text-xs tracking-widest uppercase px-5 py-3 rounded-lg transition">CONTACT / WHATSAPP</a>
+                <a href="/about.html" class="bg-slate-950 border border-slate-900 hover:border-slate-800 text-slate-300 hover:text-white font-mono font-bold text-xs tracking-widest uppercase px-5 py-3 rounded-lg transition">ABOUT ME</a>
             </div>
         </section>
 
@@ -135,14 +142,28 @@
             <div class="flex justify-between items-end border-b border-slate-900 pb-3">
                 <div>
                     <h2 class="text-xs font-mono text-slate-400 tracking-widest uppercase">Featured Capabilities</h2>
-                    <p class="text-[11px] text-slate-600 font-mono mt-0.5">Top operations loaded out of core dataset matrix.</p>
+                    <p class="text-[11px] text-slate-400 font-mono mt-0.5">Top operations loaded out of core dataset matrix.</p>
                 </div>
                 <a href="/services.html" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1 group">
                     VIEW ALL <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-0.5 transition"></i>
                 </a>
             </div>
-            <div id="featured-services-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center py-6 text-emerald-500 text-lg font-mono">
-                <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <div id="featured-services-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-950/30 border border-slate-900 rounded-xl p-5 flex flex-col justify-between text-left transition duration-300 hover:border-slate-800">
+                    <div><h3 class="text-white text-xs font-mono font-bold tracking-tight mb-1.5 uppercase">Electronics &amp; TV Repair</h3>
+                    <p class="text-[11px] text-slate-400 leading-normal">Board-level diagnosis and repair of TVs and electronics. Send a photo of the fault for an honest assessment first.</p></div>
+                    <a href="/services.html" class="text-[10px] font-mono text-emerald-400 hover:underline tracking-wider mt-4 block">SEE SERVICES &rarr;</a>
+                </div>
+                <div class="bg-slate-950/30 border border-slate-900 rounded-xl p-5 flex flex-col justify-between text-left transition duration-300 hover:border-slate-800">
+                    <div><h3 class="text-white text-xs font-mono font-bold tracking-tight mb-1.5 uppercase">Engineering &amp; CAD Projects</h3>
+                    <p class="text-[11px] text-slate-400 leading-normal">Mechatronics, automation and CAD work — from design calculations to working prototypes.</p></div>
+                    <a href="/services.html" class="text-[10px] font-mono text-emerald-400 hover:underline tracking-wider mt-4 block">SEE SERVICES &rarr;</a>
+                </div>
+                <div class="bg-slate-950/30 border border-slate-900 rounded-xl p-5 flex flex-col justify-between text-left transition duration-300 hover:border-slate-800">
+                    <div><h3 class="text-white text-xs font-mono font-bold tracking-tight mb-1.5 uppercase">Web Tools &amp; Development</h3>
+                    <p class="text-[11px] text-slate-400 leading-normal">Fast, lightweight websites and free online tools — no bloated frameworks, just what works.</p></div>
+                    <a href="/services.html" class="text-[10px] font-mono text-emerald-400 hover:underline tracking-wider mt-4 block">SEE SERVICES &rarr;</a>
+                </div>
             </div>
         </section>
 
@@ -155,11 +176,11 @@
                     <span class="text-slate-400">Upgraded centralized operations workspace to complete micro-grid system specs.</span>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="text-slate-600 shrink-0">[2026.06.18]</span>
+                    <span class="text-slate-400 shrink-0">[2026.06.18]</span>
                     <span class="text-slate-500">Synchronized inquiry processing tunnels securely down inside the <code class="text-slate-400">enquiries</code> data hooks.</span>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="text-slate-600 shrink-0">[2026.05.02]</span>
+                    <span class="text-slate-400 shrink-0">[2026.05.02]</span>
                     <span class="text-slate-500">Mapped dynamic visual asset rendering proportions rules across the services engine layouts.</span>
                 </div>
             </div>
@@ -169,15 +190,16 @@
         <section class="space-y-4">
             <div>
                 <h2 class="text-xs font-mono text-slate-400 tracking-widest uppercase border-b border-slate-900 pb-2">Direct Link CLI Tunnel</h2>
-                <p class="text-[11px] text-slate-600 font-mono mt-1">Interact cleanly with system paths directly via the console string terminal line below.</p>
+                <p class="text-[11px] text-slate-400 font-mono mt-1">Interact cleanly with system paths directly via the console string terminal line below.</p>
             </div>
             <div class="bg-slate-950 border border-slate-900 rounded-xl p-5 shadow-inner font-mono text-xs min-h-[160px] flex flex-col justify-between" id="cli-box" onclick="document.getElementById('cli-input').focus()">
                 <div id="cli-output" class="space-y-1.5 text-slate-400">
-                    <div class="text-slate-600">Type 'help' to render all navigation coordinates directories.</div>
+                    <div class="text-slate-400">Type 'help' to render all navigation coordinates directories.</div>
                 </div>
                 <div class="flex items-center gap-2 pt-4 border-t border-slate-950/80 mt-4">
                     <span class="text-emerald-400">visitor@robotlee.xyz:~$</span>
-                    <input type="text" id="cli-input" class="bg-transparent border-none outline-none text-white flex-grow p-0 m-0 focus:ring-0" autocomplete="off" spellcheck="false">
+                    <label class="sr-only" for="cli-input">Terminal command — type help and press Enter</label>
+                    <input type="text" id="cli-input" aria-label="Terminal command input" class="bg-transparent border-none outline-none text-white flex-grow p-0 m-0 focus:ring-0" autocomplete="off" spellcheck="false">
                 </div>
             </div>
         </section>
@@ -185,7 +207,7 @@
     </main>
 
     <!-- Global Layout Core Matrix Footer Component -->
-    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-600 bg-slate-950/60 backdrop-blur-sm w-full">
+    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-400 bg-slate-950/60 backdrop-blur-sm w-full">
      <a href="https://tools.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Tools</a> &bull; <a href="https://contact.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Contact</a> &bull; <a href="https://portfolio.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Portfolio</a> &bull; <a href="https://learn.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Learn</a> &bull;    &copy; 2026 robotlee.xyz &bull; MAIN OPERATIONS SYSTEMS &bull; All rights reserved
     </footer>
 
@@ -239,8 +261,8 @@
                         featHtml += `
                             <div class="bg-slate-950/30 border border-slate-900 rounded-xl p-5 flex flex-col justify-between text-left transition duration-300 hover:border-slate-800">
                                 <div>
-                                    <h3 class="text-white text-xs font-mono font-bold tracking-tight mb-1.5 uppercase">${item.title || 'Untitled'}</h3>
-                                    <p class="text-[11px] text-slate-400 leading-normal line-clamp-3">${item.description || 'No descriptive specs logged.'}</p>
+                                    <h3 class="text-white text-xs font-mono font-bold tracking-tight mb-1.5 uppercase">${escapeHtml(item.title || 'Untitled')}</h3>
+                                    <p class="text-[11px] text-slate-400 leading-normal line-clamp-3">${escapeHtml(item.description || 'No descriptive specs logged.')}</p>
                                 </div>
                                 <a href="/services.html" class="text-[10px] font-mono text-emerald-400 hover:underline tracking-wider mt-4 block">ANALYZE INDEX &rarr;</a>
                             </div>
@@ -249,12 +271,12 @@
                     if(servicesContainer) servicesContainer.innerHTML = featHtml;
                 } else {
                     if(servicesMetric) servicesMetric.innerText = '0 ACTIVE';
-                    if(servicesContainer) servicesContainer.innerHTML = '<div class="text-xs text-slate-600 font-mono col-span-3">No active indexes arrayed.</div>';
+                    if(servicesMetric) servicesMetric.innerText = 'SERVICES BELOW'; // keep static fallback
                 }
 
             } catch (err) {
                 console.error("Pipeline failure containment protocol triggered:", err);
-                if(servicesContainer) servicesContainer.innerHTML = '<div class="text-xs text-red-500 font-mono col-span-3">Failed to sync matrix assets.</div>';
+                if(servicesMetric) servicesMetric.innerText = 'SERVICES BELOW'; // static fallback stays visible
             }
         }
 
@@ -271,7 +293,7 @@
                     // Generate prompt context line history tracker
                     const line = document.createElement('div');
                     line.className = 'text-[11px] font-mono mt-1 text-slate-500';
-                    line.innerHTML = `<span class="text-emerald-500/50">visitor@robotlee.xyz:~$</span> ${value}`;
+                    line.innerHTML = `<span class="text-emerald-500/50">visitor@robotlee.xyz:~$</span> ${escapeHtml(value)}`;
                     cliOutput.appendChild(line);
 
                     const response = document.createElement('div');

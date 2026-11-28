@@ -3,42 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Developer Matrix | robotlee.xyz</title> 
+    <title>About Ahmad Olaitan Adam | robotlee.xyz</title>
+    <meta name="description" content="About Ahmad Olaitan Adam (Robotlee) — mechatronics engineer, electronics repair technician and developer based in Nigeria.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://robotlee.xyz/about">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="robotlee.xyz">
+    <meta property="og:title" content="About Ahmad Olaitan Adam | robotlee.xyz">
+    <meta property="og:description" content="About Ahmad Olaitan Adam (Robotlee) — mechatronics engineer, electronics repair technician and developer based in Nigeria.">
+    <meta property="og:url" content="https://robotlee.xyz/about">
+    <meta property="og:image" content="https://robotlee.xyz/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@robotlee_10">
+    <meta name="twitter:title" content="About Ahmad Olaitan Adam | robotlee.xyz">
+    <meta name="twitter:description" content="About Ahmad Olaitan Adam (Robotlee) — mechatronics engineer, electronics repair technician and developer based in Nigeria."> 
     
     <link class="js-meta-favicon" rel="icon" type="image/png" href="/favicon.png">
     
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="273455" async data-cfasync="false"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
-        .tech-grid-bg {
-            background-color: #020617;
-            background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-        @keyframes customFadeIn {
-            0% { opacity: 0; transform: translateY(8px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-up {
-            animation: customFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
     </style>
+
+    <script>
+      // Escape untrusted (database / user) text before it reaches innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+    </script>
 </head>
 <body class="tech-grid-bg text-slate-100 font-sans antialiased selection:bg-slate-800 selection:text-white min-h-screen flex flex-col justify-between">
 
     <header class="border-b border-slate-900 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="/" class="flex items-center transition opacity-95 hover:opacity-100">
+            <a href="/" aria-label="robotlee.xyz — home" class="flex items-center transition opacity-95 hover:opacity-100">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" class="h-12 w-auto">
       <!-- BRAND MARK (Inspired by 311852.png) -->
       <g transform="translate(10, 0)">
@@ -83,7 +89,7 @@
     <main class="max-w-2xl mx-auto px-4 py-16 w-full flex-grow flex flex-col justify-start animate-fade-up">
         
         <div class="text-center mb-10" id="profile-container">
-            <p class="text-xs font-mono text-slate-600 tracking-widest uppercase">INITIALIZING SYSTEM PROFILE...</p>
+            <p class="text-xs font-mono text-slate-400 tracking-widest uppercase">INITIALIZING SYSTEM PROFILE...</p>
         </div>
 
         <div class="mb-10">
@@ -129,7 +135,7 @@
         </div>
     </main>
 
-    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-600 bg-slate-950/60 backdrop-blur-sm w-full">
+    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-400 bg-slate-950/60 backdrop-blur-sm w-full">
     <a href="https://robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Home</a> &bull; <a href="https://tools.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Tools</a> &bull; <a href="https://contact.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Contact</a> &bull; <a href="https://portfolio.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Portfolio</a> &bull; <a href="https://learn.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Learn</a> &bull;     &copy; 2026 robotlee.xyz &bull; About Developer Matrix &bull; All rights reserved 
     </footer>
 
@@ -173,8 +179,8 @@
                     const profile = aboutRes.data[0];
                     profileContainer.innerHTML = `
                         ${profile.image_url ? `<img src="${profile.image_url}" class="w-[120px] h-[120px] object-cover rounded-full border-2 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.15)] mx-auto mb-4" alt="Profile">` : ''}
-                        <h1 class="text-xl font-bold tracking-wide font-mono text-white uppercase mb-2">${profile.title || 'robotlee10'}</h1>
-                        <p class="text-sm font-normal leading-relaxed text-slate-400 max-w-md mx-auto">${profile.bio || ''}</p>
+                        <h1 class="text-xl font-bold tracking-wide font-mono text-white uppercase mb-2">${escapeHtml(profile.title || 'robotlee10')}</h1>
+                        <p class="text-sm font-normal leading-relaxed text-slate-400 max-w-md mx-auto">${escapeHtml(profile.bio || '')}</p>
                     `;
                 } else {
                     profileContainer.innerHTML = `<h1 class="text-xl font-bold tracking-wide font-mono text-white uppercase mb-2">robotlee10</h1><p class="text-sm text-slate-400">Developer Profile Matrix</p>`;
@@ -183,7 +189,7 @@
                 const skillsContainer = document.getElementById('skills-container');
                 if (skillsRes.data && skillsRes.data.length > 0) {
                     skillsContainer.innerHTML = skillsRes.data.map(skill => `
-                        <div class="bg-slate-950 border border-slate-900 text-emerald-400 font-mono text-xs px-3 py-1.5 rounded-full">${skill.name || ''}</div>
+                        <div class="bg-slate-950 border border-slate-900 text-emerald-400 font-mono text-xs px-3 py-1.5 rounded-full">${escapeHtml(skill.name || '')}</div>
                     `).join('');
                 }
 
@@ -193,17 +199,17 @@
 
                     const buildTimelineItem = (item) => `
                         <div class="bg-slate-950/40 border-l-2 border-emerald-400 p-4 rounded-r-xl border-y border-r border-slate-900/60 shadow-md">
-                            <div class="text-[10px] font-mono text-emerald-400 mb-0.5">${item.year || ''}</div>
-                            <div class="text-xs font-bold text-white tracking-tight">${item.title || ''}</div>
-                            <div class="text-[11px] text-slate-500 font-mono mt-0.5">${item.institution || ''}</div>
+                            <div class="text-[10px] font-mono text-emerald-400 mb-0.5">${escapeHtml(item.year || '')}</div>
+                            <div class="text-xs font-bold text-white tracking-tight">${escapeHtml(item.title || '')}</div>
+                            <div class="text-[11px] text-slate-500 font-mono mt-0.5">${escapeHtml(item.institution || '')}</div>
                         </div>
                     `;
 
                     const eduHtml = timelineRes.data.filter(item => item && item.type === 'Education').map(buildTimelineItem).join('');
                     const expHtml = timelineRes.data.filter(item => item && item.type === 'Experience').map(buildTimelineItem).join('');
 
-                    if (eduContainer) eduContainer.innerHTML = eduHtml || '<div class="text-xs font-mono text-slate-600">No educational logs.</div>';
-                    if (expContainer) expContainer.innerHTML = expHtml || '<div class="text-xs font-mono text-slate-600">No experience logs.</div>';
+                    if (eduContainer) eduContainer.innerHTML = eduHtml || '<div class="text-xs font-mono text-slate-400">No educational logs.</div>';
+                    if (expContainer) expContainer.innerHTML = expHtml || '<div class="text-xs font-mono text-slate-400">No experience logs.</div>';
                 }
 
                 const socialsContainer = document.getElementById('socials-container');
@@ -213,14 +219,14 @@
                         const accentColor = item.color || '#10b981';
                         const iconClass = getIconClass(item.platform);
                         return `
-                            <a href="${item.url || '#'}" 
+                            <a href="${escapeHtml(item.url || '#')}" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="w-[44px] h-[44px] flex items-center justify-center bg-slate-950/60 border border-slate-900 rounded-full text-base text-white transition-all duration-300 hover:scale-110"
-                               title="${item.platform || ''}"
-                               onmouseenter="this.style.borderColor='${accentColor}'; this.style.color='${accentColor}'; this.style.boxShadow='0 0 15px ${accentColor}33';"
+                               title="${escapeHtml(item.platform || '')}"
+                               onmouseenter="this.style.borderColor='${escapeHtml(accentColor)}'; this.style.color='${escapeHtml(accentColor)}'; this.style.boxShadow='0 0 15px ${escapeHtml(accentColor)}33';"
                                onmouseleave="this.style.borderColor='#0f172a'; this.style.color='#ffffff'; this.style.boxShadow='none';">
-                               <i class="${iconClass}"></i>
+                               <i class="${escapeHtml(iconClass)}"></i>
                             </a>
                         `;
                     }).join('');

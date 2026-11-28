@@ -3,32 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services Offered | robotlee.xyz</title>
+    <title>Services — Electronics Repair, Engineering & Web | robotlee.xyz</title>
+    <meta name="description" content="Services by Ahmad Olaitan Adam: TV and electronics board repair, mechatronics and CAD projects, automation, and web development.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://robotlee.xyz/services">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="robotlee.xyz">
+    <meta property="og:title" content="Services — Electronics Repair, Engineering & Web | robotlee.xyz">
+    <meta property="og:description" content="Services by Ahmad Olaitan Adam: TV and electronics board repair, mechatronics and CAD projects, automation, and web development.">
+    <meta property="og:url" content="https://robotlee.xyz/services">
+    <meta property="og:image" content="https://robotlee.xyz/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@robotlee_10">
+    <meta name="twitter:title" content="Services — Electronics Repair, Engineering & Web | robotlee.xyz">
+    <meta name="twitter:description" content="Services by Ahmad Olaitan Adam: TV and electronics board repair, mechatronics and CAD projects, automation, and web development.">
     
     <link class="js-meta-favicon" rel="icon" type="image/png" href="/favicon.png">
     
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="273455" async data-cfasync="false"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        .tech-grid-bg {
-            background-color: #020617;
-            background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-        @keyframes customFadeIn {
-            0% { opacity: 0; transform: translateY(8px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -36,12 +38,19 @@
             animation: customFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
+
+    <script>
+      // Escape untrusted (database / user) text before it reaches innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+    </script>
 </head>
 <body class="tech-grid-bg text-slate-100 font-sans antialiased selection:bg-slate-800 selection:text-white min-h-screen flex flex-col justify-between">
 
     <header class="border-b border-slate-900 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="/" class="flex items-center transition opacity-95 hover:opacity-100">
+            <a href="/" aria-label="robotlee.xyz — home" class="flex items-center transition opacity-95 hover:opacity-100">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" class="h-12 w-auto">
       <!-- BRAND MARK (Inspired by 311852.png) -->
       <g transform="translate(10, 0)">
@@ -101,7 +110,7 @@
 
     </main>
 
-    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-600 bg-slate-950/60 backdrop-blur-sm w-full">
+    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-400 bg-slate-950/60 backdrop-blur-sm w-full">
       <a href="https://robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Home</a> &bull; <a href="https://tools.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Tools</a> &bull; <a href="https://contact.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Contact</a> &bull; <a href="https://portfolio.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Portfolio</a> &bull; <a href="https://learn.robotlee.xyz" class="text-emerald-400 hover:text-emerald-300 transition">Learn</a> &bull;   &copy; 2026 robotlee.xyz &bull; SERVICES &bull; All rights reserved 
     </footer>
 
@@ -142,27 +151,27 @@
                         : 'Inquiry Service';
 
                     const learnMoreMarkup = service.subdomain_url && service.subdomain_url.trim() !== ''
-                        ? `<a href="${service.subdomain_url.trim()}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-slate-950/60 hover:bg-slate-900/40 text-slate-400 hover:text-white border border-slate-900 hover:border-slate-800 p-3 rounded-lg text-xs font-mono font-bold tracking-widest transition-all duration-200 group">
-                            <span>EXPLORE SUBDOMAIN</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-600 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all"></i>
+                        ? `<a href="${escapeHtml(service.subdomain_url.trim())}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-slate-950/60 hover:bg-slate-900/40 text-slate-400 hover:text-white border border-slate-900 hover:border-slate-800 p-3 rounded-lg text-xs font-mono font-bold tracking-widest transition-all duration-200 group">
+                            <span>EXPLORE SUBDOMAIN</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-400 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all"></i>
                            </a>`
                         : '';
 
                     const imageMarkup = service.image_url 
-                        ? `<img src="${service.image_url}" class="w-[200px] h-[150px] object-cover rounded-lg mx-auto mb-4 border border-slate-900/60" alt="${service.title || 'Service Image'}">`
+                        ? `<img src="${escapeHtml(service.image_url)}" class="w-[200px] h-[150px] object-cover rounded-lg mx-auto mb-4 border border-slate-900/60" alt="${escapeHtml(service.title || 'Service Image')}">`
                         : '';
 
                     gridHtml += `
                         <div class="bg-slate-950/30 border border-slate-900 hover:border-emerald-500/30 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-slate-950/40">
                             <div>
-                                ${imageMarkup}
-                                <h3 class="text-white font-mono font-bold text-base tracking-tight text-center mb-2">${service.title || 'Untitled Service'}</h3>
-                                <p class="text-xs text-slate-400 font-normal leading-relaxed text-center mb-6 max-w-sm mx-auto">${service.description || 'No description provided.'}</p>
+                                ${escapeHtml(imageMarkup)}
+                                <h3 class="text-white font-mono font-bold text-base tracking-tight text-center mb-2">${escapeHtml(service.title || 'Untitled Service')}</h3>
+                                <p class="text-xs text-slate-400 font-normal leading-relaxed text-center mb-6 max-w-sm mx-auto">${escapeHtml(service.description || 'No description provided.')}</p>
                             </div>
                             <div class="flex flex-col gap-2.5 mt-auto">
-                                <a href="${customUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-transparent text-emerald-400 hover:text-slate-950 border border-emerald-500/40 hover:bg-emerald-400 p-3 rounded-lg text-xs font-mono font-bold tracking-widest transition-all duration-300 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                                    <i class="fa-brands fa-whatsapp text-sm"></i> <span>${buttonText.toUpperCase()}</span>
+                                <a href="${escapeHtml(customUrl)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-transparent text-emerald-400 hover:text-slate-950 border border-emerald-500/40 hover:bg-emerald-400 p-3 rounded-lg text-xs font-mono font-bold tracking-widest transition-all duration-300 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> <span>${escapeHtml(buttonText.toUpperCase())}</span>
                                 </a>
-                                ${learnMoreMarkup}
+                                ${escapeHtml(learnMoreMarkup)}
                             </div>
                         </div>
                     `;

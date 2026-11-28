@@ -1,7 +1,7 @@
 {
   "appId": "com.robotlee.myapp",
   "appName": "Robotlee",
-  "webDir": "temp_www",
+  "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
     "allowNavigation": [

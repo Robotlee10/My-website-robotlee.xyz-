@@ -3,21 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automation Ecosystem | auto.robotlee.xyz</title>
+    <title>Automation | auto.robotlee.xyz</title>
+    <meta name="description" content="Automation projects and notes by Ahmad Olaitan Adam — PLC, factory automation and control systems.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://auto.robotlee.xyz/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="robotlee.xyz">
+    <meta property="og:title" content="Automation | auto.robotlee.xyz">
+    <meta property="og:description" content="Automation projects and notes by Ahmad Olaitan Adam — PLC, factory automation and control systems.">
+    <meta property="og:url" content="https://auto.robotlee.xyz/">
+    <meta property="og:image" content="https://robotlee.xyz/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@robotlee_10">
+    <meta name="twitter:title" content="Automation | auto.robotlee.xyz">
+    <meta name="twitter:description" content="Automation projects and notes by Ahmad Olaitan Adam — PLC, factory automation and control systems.">
         <!-- 🟢 THIS LINK ADDS THE TAB ICON -->
     <link class="js-meta-favicon" rel="icon" type="image/png" href="/favicon.png">
     
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="273455" async data-cfasync="false"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
     
     <!-- Tailwind CSS for modern, rapid styling -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="stylesheet" href="/assets/site.css">
     <!-- FontAwesome for clean dashboard icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+      // Escape untrusted (database / user) text before it reaches innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+    </script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
 
@@ -26,7 +46,7 @@
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3">
               <!-- REPLACE THE NAVBAR LOGO WITH THIS ON THE AUTOMATION HUB PAGE -->
-<a href="/" class="flex items-center">
+<a href="/" aria-label="robotlee.xyz — home" class="flex items-center">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" class="h-12 w-auto">
       <!-- BRAND MARK (Inspired by 311852.png) -->
       <g transform="translate(10, 0)">
@@ -99,8 +119,8 @@
                     <span class="text-slate-500 text-[10px]">active_listeners: 14</span>
                 </div>
                 <div id="log-container" class="space-y-1.5 h-36 overflow-y-auto scrollbar-none text-slate-400">
-                    <p><span class="text-slate-600">[SYSTEM INIT]</span> Map internal relational system nodes...</p>
-                    <p><span class="text-slate-600">[SYSTEM INIT]</span> Shared state cache initialized securely.</p>
+                    <p><span class="text-slate-400">[SYSTEM INIT]</span> Map internal relational system nodes...</p>
+                    <p><span class="text-slate-400">[SYSTEM INIT]</span> Shared state cache initialized securely.</p>
                 </div>
             </div>
             
@@ -145,12 +165,12 @@
                     <p class="text-xs text-emerald-400 font-mono">TRIGGER</p>
                     <p class="text-sm font-semibold text-white">Webhook / Form Submit</p>
                 </div>
-                <div class="text-slate-600"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down block md:hidden"></i></div>
+                <div class="text-slate-400"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down block md:hidden"></i></div>
                 <div class="bg-slate-800 border border-slate-700 px-4 py-3 rounded-lg text-center shadow-lg">
                     <p class="text-xs text-teal-400 font-mono">TRANSFORM</p>
                     <p class="text-sm font-semibold text-white">AI Data Parse Engine</p>
                 </div>
-                <div class="text-slate-600"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down block md:hidden"></i></div>
+                <div class="text-slate-400"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down block md:hidden"></i></div>
                 <div class="border border-dashed border-emerald-500/30 bg-emerald-500/5 px-4 py-4 rounded-xl flex flex-col space-y-2">
                     <p class="text-xs text-center font-mono text-slate-400">CONDITIONAL ROUTING</p>
                     <div class="flex space-x-3">
@@ -361,7 +381,7 @@ def sync_crm_to_slack(api_url, slack_webhook):
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-900 py-8 text-center text-xs font-mono text-slate-600">
+    <footer class="border-t border-slate-900 py-8 text-center text-xs font-mono text-slate-400">
       
       <a href="https://robotlee.xyz" class="text-emerald-400 hover:text-emerald-800 transition">Home</a> &bull; <a href="https://tools.robotlee.xyz" class="text-emerald-400 hover:text-emerald-800 transition">Tools</a> &bull; <a href="https://contact.robotlee.xyz" class="text-emerald-400 hover:text-emerald-800 transition">Contact</a> &bull; <a href="https://portfolio.robotlee.xyz" class="text-emerald-400 hover:text-emerald-800 transition">Portfolio</a> &bull; <a href="https://learn.robotlee.xyz" class="text-emerald-400 hover:text-emerald-800 transition">Learn</a> &bull;    &copy; 2026 robotlee.xyz &bull; Automation Hub &bull; All rights reserved.
     </footer>
@@ -387,7 +407,7 @@ def sync_crm_to_slack(api_url, slack_webhook):
             const time = new Date().toTimeString().split(' ')[0];
             const target = logs[Math.floor(Math.random() * logs.length)];
             const logLine = document.createElement('p');
-            logLine.innerHTML = `<span class="text-slate-600">[${time}]</span> <span class="${target.color}">${target.type}</span>: ${target.txt}`;
+            logLine.innerHTML = `<span class="text-slate-400">[${escapeHtml(time)}]</span> <span class="${escapeHtml(target.color)}">${escapeHtml(target.type)}</span>: ${escapeHtml(target.txt)}`;
             container.appendChild(logLine);
             if (container.children.length > 25) container.removeChild(container.firstChild);
             container.scrollTop = container.scrollHeight;

@@ -3,19 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Portfolio & Project Vault | portfolio.robotlee.xyz</title>
+    <title>Portfolio — Engineering Projects | portfolio.robotlee.xyz</title>
+    <meta name="description" content="Engineering, electronics and software projects built by Ahmad Olaitan Adam.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://portfolio.robotlee.xyz/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="robotlee.xyz">
+    <meta property="og:title" content="Portfolio — Engineering Projects | portfolio.robotlee.xyz">
+    <meta property="og:description" content="Engineering, electronics and software projects built by Ahmad Olaitan Adam.">
+    <meta property="og:url" content="https://portfolio.robotlee.xyz/">
+    <meta property="og:image" content="https://robotlee.xyz/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@robotlee_10">
+    <meta name="twitter:title" content="Portfolio — Engineering Projects | portfolio.robotlee.xyz">
+    <meta name="twitter:description" content="Engineering, electronics and software projects built by Ahmad Olaitan Adam.">
     
     <link rel="icon" type="image/png" href="https://robotlee.xyz/favicon.png">
     
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="273455" async data-cfasync="false"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
     
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -27,6 +40,13 @@
         }
         html { scroll-behavior: smooth; }
     </style>
+
+    <script>
+      // Escape untrusted (database / user) text before it reaches innerHTML.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+    </script>
 </head>
 <body class="portfolio-grid-bg text-slate-100 font-sans antialiased selection:bg-rose-950 selection:text-white min-h-screen flex flex-col justify-between">
 
@@ -96,7 +116,7 @@
         
     </main>
 
-    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-600 bg-slate-950/60 backdrop-blur-sm w-full">
+    <footer class="border-t border-slate-900 py-6 text-center text-[10px] font-mono text-slate-400 bg-slate-950/60 backdrop-blur-sm w-full">
     <a href="https://robotlee.xyz" class="text-rose-400 hover:text-rose-800 transition">Home</a> &bull; <a href="https://tools.robotlee.xyz" class="text-rose-400 hover:text-rose-800 transition">Tools</a> &bull; <a href="https://contact.robotlee.xyz" class="text-rose-400 hover:text-rose-800 transition">Contact</a> &bull; <a href="https://learn.robotlee.xyz" class="text-rose-400 hover:text-rose-800 transition">Learn</a> &bull;       &copy; 2026 robotlee.xyz &bull; Automated Portfolio Vault &bull; All rights reserved.
     </footer>
 
@@ -208,24 +228,24 @@
                     <div class="bg-slate-950/40 border border-slate-900 rounded-2xl overflow-hidden flex flex-col justify-between transition duration-200 group">
                         <div>
                             <div class="h-44 w-full bg-slate-950 border-b border-slate-900 relative overflow-hidden flex items-center justify-center">
-                                <img src="${computedPreviewMedia}" alt="Live Preview Frame" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-102 transition duration-500" loading="lazy">
+                                <img src="${escapeHtml(computedPreviewMedia)}" alt="Live Preview Frame" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-102 transition duration-500" loading="lazy">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent z-10 opacity-40"></div>
                             </div>
                             <div class="p-5 space-y-4">
                                 <div>
-                                    <span class="font-mono text-[9px] uppercase ${catMeta.style} px-2 py-0.5 rounded">${catMeta.name}</span>
-                                    <h3 class="font-mono font-bold text-slate-100 text-sm mt-1.5">${project.title}</h3>
+                                    <span class="font-mono text-[9px] uppercase ${escapeHtml(catMeta.style)} px-2 py-0.5 rounded">${escapeHtml(catMeta.name)}</span>
+                                    <h3 class="font-mono font-bold text-slate-100 text-sm mt-1.5">${escapeHtml(project.title)}</h3>
                                 </div>
-                                <p class="text-[11px] text-slate-400 font-mono leading-relaxed">${project.description}</p>
+                                <p class="text-[11px] text-slate-400 font-mono leading-relaxed">${escapeHtml(project.description)}</p>
                                 <div class="space-y-2 bg-black/30 border border-slate-950 p-3 rounded-xl font-mono text-[10px]">
-                                    <div><span class="text-rose-500 font-bold">CHALLENGE:</span> ${project.challenge_faced}</div>
-                                    <div><span class="text-emerald-500 font-bold">SOLUTION:</span> ${project.solution_implemented}</div>
+                                    <div><span class="text-rose-500 font-bold">CHALLENGE:</span> ${escapeHtml(project.challenge_faced)}</div>
+                                    <div><span class="text-emerald-500 font-bold">SOLUTION:</span> ${escapeHtml(project.solution_implemented)}</div>
                                 </div>
                             </div>
                         </div>
                         <div class="p-5 border-t border-slate-900 flex justify-between items-center font-mono text-[11px]">
-                            <span class="text-slate-500 text-[10px]">${componentsJoined}</span>
-                            <a href="${project.live_demo_url}" target="_blank" class="text-rose-400 hover:text-rose-300 transition flex items-center gap-1">Live Demo <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+                            <span class="text-slate-500 text-[10px]">${escapeHtml(componentsJoined)}</span>
+                            <a href="${escapeHtml(project.live_demo_url)}" target="_blank" class="text-rose-400 hover:text-rose-300 transition flex items-center gap-1">Live Demo <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
                         </div>
                     </div>
                 `;
