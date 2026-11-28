@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot Lee — WhatsApp Auto-Reply Bot for Small Businesses | bot.robotlee.xyz</title>
+<meta name="description" content="Bot Lee answers your business WhatsApp in seconds — greets customers, collects what you need (device, make/model, fault), understands photos and voice notes, and hands over to you the moment you step in. Built for repair shops and small businesses in Nigeria.">
+<link rel="canonical" href="https://bot.robotlee.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bot Lee — Your shop, answering WhatsApp in seconds">
+<meta property="og:description" content="An AI auto-reply bot for your business WhatsApp: instant replies, photo and voice-note understanding, smart intake, owner takeover.">
+<meta property="og:url" content="https://bot.robotlee.xyz/">
+<meta property="og:image" content="https://robotlee.xyz/favicon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  :root{
+    --bg:#020617; --panel:#0f172a; --panel2:#111c33; --line:#1e293b;
+    --text:#e2e8f0; --muted:#94a3b8; --green:#25d366; --green-dark:#128c7e; --wa:#075e54;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  a{color:var(--green);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(2,6,23,.92);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1.15rem;color:var(--text)}
+  .brand span{color:var(--green)}
+  .nav nav a{color:var(--muted);margin-left:18px;font-size:.95rem}
+  .nav nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:var(--green);color:#04150a;font-weight:700;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;font-size:1rem}
+  .btn:hover{background:#3be374}
+  .btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green-dark)}
+  section{padding:64px 0}
+  .hero{padding:72px 0 40px}
+  .kicker{color:var(--green);font-weight:700;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase}
+  h1{font-size:2.6rem;line-height:1.15;margin:14px 0 16px}
+  h1 em{color:var(--green);font-style:normal}
+  h2{font-size:1.9rem;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:1.12rem;max-width:640px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}h1{font-size:2rem}}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .proof{color:var(--muted);font-size:.92rem;margin-top:16px}
+  /* Phone demo */
+  .phone{background:#0b141a;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .phone-head{background:var(--wa);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--green);color:#04150a;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .phone-head small{display:block;color:#bfe9d8;font-size:.75rem}
+  .chat{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:380px;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:26px 26px}
+  .msg{max-width:82%;padding:9px 12px;border-radius:10px;font-size:.93rem;white-space:pre-wrap;opacity:0;transform:translateY(6px);transition:all .35s ease}
+  .msg.show{opacity:1;transform:none}
+  .msg.cust{align-self:flex-end;background:#005c4b;color:#e7ffdb;border-top-right-radius:2px}
+  .msg.bot{align-self:flex-start;background:#1f2c34;color:var(--text);border-top-left-radius:2px}
+  .msg .t{display:block;text-align:right;font-size:.68rem;color:rgba(255,255,255,.55);margin-top:4px}
+  .typing{align-self:flex-start;background:#1f2c34;border-radius:10px;padding:10px 14px;color:var(--muted);font-size:.85rem;display:none}
+  .typing.show{display:block}
+  .demo-note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:10px}
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{color:var(--muted);margin:0;font-size:.96rem}
+  .card .ic{font-size:1.5rem;display:block;margin-bottom:10px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;counter-reset:step}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step b{color:var(--green);display:block;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+  /* Pricing */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;max-width:820px}
+  @media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+  .price{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .price.hot{border-color:var(--green-dark)}
+  .price .amt{font-size:2rem;font-weight:800;margin:6px 0}
+  .price .amt small{font-size:.95rem;color:var(--muted);font-weight:400}
+  .price ul{color:var(--muted);padding-left:18px;margin:12px 0 20px}
+  .tag{display:inline-block;background:rgba(37,211,102,.14);color:var(--green);border:1px solid var(--green-dark);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+  /* FAQ */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin:10px 0 2px}
+  .final{background:var(--panel);border:1px solid var(--green-dark);border-radius:16px;padding:36px;text-align:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body class="tech-grid-bg">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">bot<span>_lee</span></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://robotlee.xyz/">robotlee.xyz</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + DEMO -->
+  <section class="hero" id="demo">
+    <div class="wrap hero-grid">
+      <div class="animate-fade-up">
+        <div class="kicker">WhatsApp auto-reply bot for small businesses</div>
+        <h1>Your shop, answering WhatsApp <em>in seconds</em> — even at 2&nbsp;a.m.</h1>
+        <p class="sub">Bot Lee greets your customers, asks the right questions, collects exactly what you need — device, make &amp; model, fault — and sends you the summary. You step in whenever you want; the bot steps aside.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://contact.robotlee.xyz/">Get Bot Lee for my shop</a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="proof">Live and working today on Robotlee's own repair business — the demo on this page is a real conversation pattern from that bot, not a mock-up of a promise.</p>
+      </div>
+
+      <div>
+        <div class="phone" aria-label="Demo WhatsApp conversation">
+          <div class="phone-head">
+            <div class="avatar">R</div>
+            <div><strong>Robotlee Repairs</strong><small>online — bot_lee is answering</small></div>
+          </div>
+          <div class="chat" id="chat"></div>
+          <div class="typing" id="typing">bot_lee is typing…</div>
+        </div>
+        <p class="demo-note">Demo plays automatically. Photos and voice notes work too — see Features.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for how customers actually message</h2>
+      <p class="sub">Not a menu bot. Not “press 1 for sales.” A real conversation that does your intake for you.</p>
+      <div class="grid">
+        <div class="card"><span class="ic">⚡</span><h3>Replies in seconds</h3><p>Customers who wait hours go to the next shop. Bot Lee answers almost instantly, day or night, with correct time-of-day greetings for your timezone.</p></div>
+        <div class="card"><span class="ic">🧠</span><h3>Remembers the conversation</h3><p>“It is broken” mid-chat makes sense to Bot Lee — it keeps context, so customers never have to repeat themselves and follow-ups get answered, not dropped.</p></div>
+        <div class="card"><span class="ic">📸</span><h3>Understands photos</h3><p>A customer sends a photo of a board or a broken screen with “do you have this?” — Bot Lee identifies what it can, answers honestly, and never claims stock or prices it can't confirm.</p></div>
+        <div class="card"><span class="ic">🎙️</span><h3>Understands voice notes</h3><p>Voice notes are transcribed and answered like typed messages. Unrelated voice notes are politely ignored instead of getting a wrong reply.</p></div>
+        <div class="card"><span class="ic">📋</span><h3>Intake, not guesswork</h3><p>For repair businesses it collects device + make/model + fault, then closes with a clean summary, your inspection policy and your opening hours. Diagnosis stays with you, the engineer.</p></div>
+        <div class="card"><span class="ic">🙋</span><h3>You can take over anytime</h3><p>Type in the chat yourself and the bot pauses for that customer automatically. Owner commands let you pause, resume, block or clear a chat — and every new customer is recorded as a lead.</p></div>
+        <div class="card"><span class="ic">🔇</span><h3>Knows when to stay silent</h3><p>Groups, broadcasts and unrelated chatter are ignored. Bot Lee only speaks when a real customer is asking about your business.</p></div>
+        <div class="card"><span class="ic">🛟</span><h3>Never leaves a customer hanging</h3><p>Multiple AI providers back each other up. If everything fails, the customer still gets a polite holding reply and you get notified — silence is never the answer.</p></div>
+        <div class="card"><span class="ic">🏪</span><h3>Trained on YOUR business</h3><p>Your services, your prices policy, your hours, your tone. Set up for repair shops first, adaptable to salons, boutiques, logistics and any business that lives on WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="wrap">
+      <h2>Live in three steps</h2>
+      <div class="steps">
+        <div class="step"><b>Step 1</b><strong>Pair your number</strong><p class="sub" style="font-size:.98rem">Bot Lee connects to the WhatsApp number your customers already use — no new number, no new app for them.</p></div>
+        <div class="step"><b>Step 2</b><strong>We train it on your shop</strong><p class="sub" style="font-size:.98rem">Your services, intake questions, hours and policies go in. You review real test conversations before anything goes live.</p></div>
+        <div class="step"><b>Step 3</b><strong>It answers, you close</strong><p class="sub" style="font-size:.98rem">Customers get instant intake; you get tidy summaries and leads. Jump into any chat whenever you want the human touch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">One missed customer can cost more than a month of Bot Lee.</p>
+      <div class="price-grid">
+        <div class="price hot">
+          <span class="tag">Launch offer — first 5 businesses</span>
+          <div class="amt">₦15,000 <small>setup</small></div>
+          <div class="amt" style="font-size:1.4rem">then ₦15,000<small>/month</small></div>
+          <ul>
+            <li>Full setup &amp; pairing on your number</li>
+            <li>Trained on your services, hours and policies</li>
+            <li>Text, photo &amp; voice-note replies</li>
+            <li>Lead alerts + owner takeover commands</li>
+            <li>Hosting &amp; updates included</li>
+          </ul>
+          <a class="btn" href="https://contact.robotlee.xyz/">Claim the launch offer</a>
+        </div>
+        <div class="price">
+          <span class="tag" style="background:rgba(148,163,184,.12);color:var(--muted);border-color:var(--line)">Standard</span>
+          <div class="amt">₦30,000 <small>setup</small></div>
+          <div class="amt" style="font-size:1.4rem">then ₦15,000<small>/month</small></div>
+          <ul>
+            <li>Everything in the launch offer</li>
+            <li>Priority support</li>
+            <li>Quarterly tune-up of your bot's answers</li>
+          </ul>
+          <a class="btn ghost" href="https://contact.robotlee.xyz/">Get started</a>
+        </div>
+      </div>
+      <p class="proof">Prices in naira, paid monthly. Cancel anytime — your WhatsApp number and your customers stay yours.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions shop owners ask</h2>
+      <details><summary>Will it replace me?</summary><p>No. Bot Lee does the greeting and intake — the repetitive first five minutes of every enquiry. You do the diagnosis, the pricing and the closing. The moment you type in a chat, it pauses and lets you drive.</p></details>
+      <details><summary>Will customers know it's a bot?</summary><p>It's honest by design: it presents as your shop's assistant. Most customers care that they got a fast, useful answer at 11 p.m. — not who typed it.</p></details>
+      <details><summary>What if it can't answer something?</summary><p>It doesn't invent prices or stock. It collects what it can, tells the customer you'll confirm, and notifies you. If its AI providers are ever unreachable, the customer gets a polite holding message instead of silence.</p></details>
+      <details><summary>Do my customers need anything special?</summary><p>Nothing. They message your normal WhatsApp number exactly as they do today — text, photo or voice note.</p></details>
+      <details><summary>My business isn't a repair shop. Does it still fit?</summary><p>Yes — intake is configurable. Any business whose enquiries follow a pattern (what do you need, which type, when) can use it: salons, fashion, food, logistics, services.</p></details>
+      <details><summary>How fast can I go live?</summary><p>Setup, training and testing typically happen the same day. You approve the test conversations before the bot ever speaks to a real customer.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2>Your next customer is about to message a shop that replies first.</h2>
+        <p class="sub" style="margin:10px auto 22px">Make sure it's yours.</p>
+        <a class="btn" href="https://contact.robotlee.xyz/">Get Bot Lee for my shop</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>bot_lee by <a href="https://robotlee.xyz/">Robotlee</a> — Ahmad Olaitan Adam, Nigeria</span>
+    <span><a href="https://repair.robotlee.xyz/">Repairs</a> · <a href="https://robotlee.xyz/services">Services</a> · <a href="https://contact.robotlee.xyz/">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var chat = document.getElementById('chat');
+  var typing = document.getElementById('typing');
+  var script = [
+    {who:'cust', text:'Good evening, my TV screen is broken', delay:600},
+    {who:'bot',  text:'Good evening! Sorry to hear about your TV. What is the make and model, please?', delay:1400},
+    {who:'cust', text:'Samsung 43 inch', delay:1200},
+    {who:'bot',  text:'Thank you. Summary: Samsung 43" TV — screen broken. Please bring it to the shop so the engineer can inspect it and give you an exact quote. We are open Mon–Sat, 9am–6pm.', delay:1800},
+    {who:'cust', text:'[voice note] 🎙️ "…and do you also fix phone screens?"', delay:1600},
+    {who:'bot',  text:'Yes, we do. What phone model is it, and what happened to the screen?', delay:1500}
+  ];
+  function time(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function addMsg(m){
+    var div=document.createElement('div');
+    div.className='msg '+m.who;
+    div.textContent=m.text;
+    var t=document.createElement('span'); t.className='t'; t.textContent=time()+(m.who==='cust'?' ✓✓':'');
+    div.appendChild(t); chat.appendChild(div);
+    requestAnimationFrame(function(){ div.classList.add('show'); });
+  }
+  function play(){
+    chat.innerHTML=''; var i=0;
+    function next(){
+      if(i>=script.length){ setTimeout(play, 7000); return; }
+      var m=script[i++];
+      if(m.who==='bot'){ typing.classList.add('show'); }
+      setTimeout(function(){ typing.classList.remove('show'); addMsg(m); next(); }, m.delay);
+    }
+    next();
+  }
+  play();
+})();
+</script>
+</body>
+</html>
